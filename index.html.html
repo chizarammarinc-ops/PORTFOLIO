@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chizram Emmanuel Martins — Startup Growth & Execution Operator</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #ffffff;
+    --off-white: #f8f8f6;
+    --ink: #0d0d0d;
+    --ink-soft: #1a1a1a;
+    --navy: #0b1d3a;
+    --navy-mid: #132a4e;
+    --cyan: #4ab3d4;
+    --cyan-light: #e0f4fb;
+    --amber: #e87b2a;
+    --amber-light: #fdf0e4;
+    --charcoal: #2c2c2c;
+    --grey: #888;
+    --grey-light: #e8e8e4;
+    --success: #16a34a;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 60px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--grey-light);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-weight: 600; letter-spacing: 0.04em;
+    color: var(--navy);
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 13px; font-weight: 400; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--grey); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--navy); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 140px 60px 80px;
+    background: var(--white);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 45%; height: 100%;
+    background: linear-gradient(135deg, #eef6fb 0%, #f0f8e8 100%);
+    clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%);
+    z-index: 0;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 900px; }
+  .hero-label {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--cyan); font-weight: 500; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-label::after {
+    content: ''; display: block; width: 40px; height: 1px; background: var(--cyan);
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 7vw, 96px);
+    font-weight: 300; line-height: 1.0;
+    color: var(--navy); letter-spacing: -0.01em;
+    margin-bottom: 12px;
+  }
+  .hero h1 span { font-weight: 700; }
+  .hero-title {
+    font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--grey); font-weight: 400; margin-bottom: 32px;
+  }
+  .hero-statement {
+    font-size: 17px; line-height: 1.75; color: var(--charcoal);
+    max-width: 560px; font-weight: 300; margin-bottom: 48px;
+  }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 14px 32px; background: var(--navy); color: var(--white);
+    font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary:hover { background: var(--navy-mid); transform: translateY(-1px); }
+  .btn-outline {
+    padding: 14px 32px; background: transparent; color: var(--navy);
+    font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; border: 1.5px solid var(--navy); cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-outline:hover { background: var(--navy); color: var(--white); }
+
+  .hero-stats {
+    display: flex; gap: 48px; margin-top: 72px;
+    padding-top: 40px; border-top: 1px solid var(--grey-light);
+  }
+  .hero-stat .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px; font-weight: 600; color: var(--navy); line-height: 1;
+  }
+  .hero-stat .lbl {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--grey); margin-top: 6px;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 60px; }
+  .section-label {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--cyan); font-weight: 500; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::after {
+    content: ''; display: block; width: 32px; height: 1px; background: var(--cyan);
+  }
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 54px); font-weight: 300;
+    color: var(--navy); line-height: 1.1; margin-bottom: 56px;
+  }
+  .section-heading strong { font-weight: 700; }
+
+  /* ── CAPABILITIES ── */
+  .capabilities { background: var(--navy); color: var(--white); }
+  .capabilities .section-label { color: var(--cyan); }
+  .capabilities .section-heading { color: var(--white); }
+  .cap-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .cap-col { padding: 48px; border-right: 1px solid rgba(255,255,255,0.1); }
+  .cap-col:last-child { border-right: none; }
+  .cap-col h3 {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--cyan); margin-bottom: 24px;
+  }
+  .cap-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 15px; font-weight: 300; color: rgba(255,255,255,0.85);
+  }
+  .cap-item::before {
+    content: ''; display: block; width: 6px; height: 6px;
+    border-radius: 50%; background: var(--cyan); flex-shrink: 0;
+  }
+  .cap-item:last-child { border-bottom: none; }
+  .tools-strip {
+    padding: 32px 48px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .tools-strip span { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grey); }
+  .tool-tag {
+    padding: 6px 14px; border: 1px solid rgba(255,255,255,0.15);
+    font-size: 12px; color: rgba(255,255,255,0.7); letter-spacing: 0.06em;
+  }
+
+  /* ── WORK ── */
+  .work { background: var(--off-white); }
+  .work-cards { display: flex; flex-direction: column; gap: 2px; }
+  .work-card {
+    background: var(--white);
+    display: grid; grid-template-columns: 1fr 2fr 1fr;
+    gap: 0; overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+  .work-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+  .wc-left {
+    padding: 48px 40px; border-right: 1px solid var(--grey-light);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .wc-company {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 600; color: var(--navy); line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .wc-role {
+    font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--grey);
+  }
+  .wc-period {
+    font-size: 12px; color: var(--grey); margin-top: 20px;
+  }
+  .wc-badge {
+    display: inline-block; margin-top: 12px;
+    padding: 4px 10px; font-size: 10px; letter-spacing: 0.1em;
+    text-transform: uppercase; font-weight: 500;
+  }
+  .badge-fintech { background: var(--cyan-light); color: #0a6e8a; }
+  .badge-mobility { background: #f0f8e8; color: #2d7a22; }
+  .badge-ecosystem { background: var(--amber-light); color: #9a4e0a; }
+
+  .wc-mid { padding: 48px 40px; border-right: 1px solid var(--grey-light); }
+  .wc-mid h4 {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--grey); margin-bottom: 20px;
+  }
+  .wc-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .metric-item { }
+  .metric-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 700; color: var(--navy); line-height: 1;
+  }
+  .metric-desc { font-size: 12px; color: var(--grey); margin-top: 4px; line-height: 1.4; }
+
+  .wc-right { padding: 48px 40px; }
+  .wc-right h4 {
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--grey); margin-bottom: 20px;
+  }
+  .wc-summary { font-size: 14px; line-height: 1.7; color: var(--charcoal); font-weight: 300; }
+
+  /* PayDues specific card */
+  .card-paydues .wc-left { border-left: 4px solid var(--cyan); }
+  .card-tisa .wc-left { border-left: 4px solid #22a348; }
+  .card-blackops .wc-left { border-left: 4px solid var(--amber); }
+
+  /* ── FRAMEWORK ── */
+  .framework { background: var(--white); }
+  .framework-steps {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 0;
+    border: 1px solid var(--grey-light);
+  }
+  .fw-step {
+    padding: 48px 32px;
+    border-right: 1px solid var(--grey-light);
+    position: relative;
+    transition: background 0.2s;
+  }
+  .fw-step:hover { background: var(--navy); }
+  .fw-step:hover .fw-num, .fw-step:hover .fw-name, .fw-step:hover .fw-desc { color: var(--white); }
+  .fw-step:hover .fw-name { color: var(--cyan); }
+  .fw-step:last-child { border-right: none; }
+  .fw-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px; font-weight: 300; color: var(--grey-light);
+    line-height: 1; margin-bottom: 20px; transition: color 0.2s;
+  }
+  .fw-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 600; color: var(--navy);
+    margin-bottom: 12px; transition: color 0.2s;
+  }
+  .fw-desc { font-size: 13px; color: var(--grey); line-height: 1.6; transition: color 0.2s; }
+
+  /* ── VISUAL SYSTEMS ── */
+  .visual-systems { background: var(--off-white); }
+  .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  /* PayDues Mockup */
+  .paydues-mockup {
+    background: var(--navy);
+    border-radius: 0; overflow: hidden; padding: 0;
+  }
+  .pd-header {
+    background: var(--navy-mid);
+    padding: 20px 28px; display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .pd-logo { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 700; color: var(--white); }
+  .pd-nav-items { display: flex; gap: 20px; }
+  .pd-nav-item { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+  .pd-nav-item.active { color: var(--cyan); }
+  .pd-body { padding: 28px; }
+  .pd-kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+  .pd-kpi {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 16px 18px; border-radius: 4px;
+  }
+  .pd-kpi-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 700; color: var(--white);
+  }
+  .pd-kpi-lbl { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-top: 4px; }
+  .pd-kpi-change { font-size: 11px; color: #4ade80; margin-top: 6px; }
+  .pd-chart-area {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 4px; padding: 20px; height: 140px; position: relative; overflow: hidden;
+  }
+  .pd-chart-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 12px; }
+  .pd-chart-svg { width: 100%; height: 90px; }
+  .pd-table { margin-top: 16px; }
+  .pd-table-row {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 11px; color: rgba(255,255,255,0.5);
+  }
+  .pd-table-row.head { color: rgba(255,255,255,0.25); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .pd-status { display: inline-block; padding: 2px 8px; background: rgba(74,179,212,0.15); color: var(--cyan); border-radius: 2px; font-size: 10px; }
+  .pd-caption {
+    padding: 20px 28px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--cyan); border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* BlackOps Mockup */
+  .blackops-mockup {
+    background: #1a1206; overflow: hidden;
+  }
+  .bo-header {
+    background: #1f1508;
+    padding: 20px 28px; display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid rgba(232,123,42,0.15);
+  }
+  .bo-logo { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 700; color: var(--amber); }
+  .bo-body { padding: 28px; }
+  .bo-metric-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+  .bo-metric {
+    background: rgba(232,123,42,0.06);
+    border: 1px solid rgba(232,123,42,0.15);
+    padding: 20px 16px; text-align: center;
+  }
+  .bo-metric-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 700; color: var(--amber); line-height: 1;
+  }
+  .bo-metric-lbl { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-top: 6px; }
+  .bo-map {
+    background: rgba(232,123,42,0.04);
+    border: 1px solid rgba(232,123,42,0.12);
+    height: 160px; display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; margin-bottom: 16px;
+  }
+  .bo-map-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(232,123,42,0.4); }
+  .bo-map svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+  .bo-insights { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .bo-insight {
+    background: rgba(232,123,42,0.06); border: 1px solid rgba(232,123,42,0.12);
+    padding: 16px;
+  }
+  .bo-insight-title { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); margin-bottom: 8px; }
+  .bo-insight-text { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.5; }
+  .bo-caption {
+    padding: 20px 28px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--amber); border-top: 1px solid rgba(232,123,42,0.12);
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--navy); color: var(--white);
+    text-align: center; padding: 120px 60px;
+  }
+  .contact .section-label { color: var(--cyan); justify-content: center; }
+  .contact .section-label::after { display: none; }
+  .contact .section-heading { color: var(--white); text-align: center; margin-bottom: 20px; }
+  .contact-sub { font-size: 16px; color: rgba(255,255,255,0.5); margin-bottom: 48px; font-weight: 300; }
+  .contact-email {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 300; color: var(--cyan);
+    text-decoration: none; letter-spacing: 0.02em;
+    display: block; margin-bottom: 48px;
+    transition: color 0.2s;
+  }
+  .contact-email:hover { color: var(--white); }
+  .contact-divider {
+    width: 1px; height: 48px; background: rgba(255,255,255,0.15);
+    margin: 0 auto 48px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink-soft);
+    padding: 32px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: rgba(255,255,255,0.3); letter-spacing: 0.06em;
+  }
+  .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 15px; color: rgba(255,255,255,0.5); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-content > * {
+    opacity: 0; animation: fadeUp 0.7s ease forwards;
+  }
+  .hero-label { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.25s; }
+  .hero-title { animation-delay: 0.35s; }
+  .hero-statement { animation-delay: 0.45s; }
+  .hero-ctas { animation-delay: 0.55s; }
+  .hero-stats { animation-delay: 0.65s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 18px 24px; }
+    .nav-links { display: none; }
+    section, .hero { padding: 80px 24px; }
+    .hero h1 { font-size: 48px; }
+    .hero-stats { gap: 24px; flex-wrap: wrap; }
+    .cap-grid { grid-template-columns: 1fr; }
+    .cap-col { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .work-card { grid-template-columns: 1fr; }
+    .wc-left, .wc-mid { border-right: none; border-bottom: 1px solid var(--grey-light); }
+    .framework-steps { grid-template-columns: 1fr 1fr; }
+    .fw-step:nth-child(2) { border-right: none; }
+    .vs-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">C.E.M</div>
+  <ul class="nav-links">
+    <li><a href="#capabilities">Capabilities</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#framework">Framework</a></li>
+    <li><a href="#visual">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-label">Startup Growth & Execution Operator</div>
+    <h1>CHIZRAM<br><span>EMMANUEL</span><br>MARTINS</h1>
+    <p class="hero-title">Fintech · Mobility · Ecosystem Strategy</p>
+    <p class="hero-statement">
+      I build structured systems inside early-stage companies to transform traction into measurable, scalable growth — through disciplined execution, KPI tracking, and cross-functional alignment.
+    </p>
+    <div class="hero-ctas">
+      <a href="#work" class="btn-primary">View Selected Work</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num">95%</div>
+        <div class="lbl">Payment Success Rate</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">10K+</div>
+        <div class="lbl">Monthly Impressions</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">140+</div>
+        <div class="lbl">Founders & Startups Engaged</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section class="capabilities" id="capabilities">
+  <div class="section-label">What I Bring</div>
+  <div class="section-heading">Core <strong>Capabilities</strong></div>
+  <div class="cap-grid">
+    <div class="cap-col">
+      <h3>Strategy & Execution</h3>
+      <div class="cap-item">Go-To-Market Strategy</div>
+      <div class="cap-item">Project & Sprint Coordination</div>
+      <div class="cap-item">KPI Dashboard Design</div>
+      <div class="cap-item">Stakeholder Management</div>
+      <div class="cap-item">Campaign Execution</div>
+    </div>
+    <div class="cap-col">
+      <h3>Operations & Systems</h3>
+      <div class="cap-item">Startup Ecosystem Research</div>
+      <div class="cap-item">Workflow Optimization</div>
+      <div class="cap-item">Growth Reporting</div>
+      <div class="cap-item">Cross-Team Alignment</div>
+      <div class="cap-item">Documentation Systems</div>
+    </div>
+  </div>
+  <div class="tools-strip">
+    <span>Tools</span>
+    <div class="tool-tag">Notion</div>
+    <div class="tool-tag">Google Sheets</div>
+    <div class="tool-tag">Microsoft Suite</div>
+    <div class="tool-tag">Canva</div>
+    <div class="tool-tag">After Effects</div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="work" id="work">
+  <div class="section-label">Selected Work</div>
+  <div class="section-heading"><strong>Measured</strong> Impact</div>
+
+  <div class="work-cards">
+
+    <!-- PayDues -->
+    <div class="work-card card-paydues">
+      <div class="wc-left">
+        <div>
+          <div class="wc-company">PayDues</div>
+          <div class="wc-role">Project Manager · Contract</div>
+          <div class="wc-badge badge-fintech">Fintech</div>
+        </div>
+        <div class="wc-period">Feb 2025 – Feb 2026</div>
+      </div>
+      <div class="wc-mid">
+        <h4>Impact Metrics</h4>
+        <div class="wc-metrics">
+          <div class="metric-item">
+            <div class="metric-num">8+</div>
+            <div class="metric-desc">Organization onboarding projects delivered</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-num">95%</div>
+            <div class="metric-desc">Payment success rate maintained</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-num">15%</div>
+            <div class="metric-desc">Reduction in support tickets</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-num">18%</div>
+            <div class="metric-desc">Increase in active usage</div>
+          </div>
+        </div>
+      </div>
+      <div class="wc-right">
+        <h4>Execution Summary</h4>
+        <p class="wc-summary">Led end-to-end project management for a digital dues collection platform — coordinating onboarding, tracking milestones to 100% on-time delivery, and aligning cross-functional teams to reduce friction and drive adoption growth.</p>
+      </div>
+    </div>
+
+    <!-- Tisa Drive -->
+    <div class="work-card card-tisa">
+      <div class="wc-left">
+        <div>
+          <div class="wc-company">Tisa Drive</div>
+          <div class="wc-role">Co-Founder · Assistant CMO</div>
+          <div class="wc-badge badge-mobility">Mobility</div>
+        </div>
+        <div class="wc-period">Feb 2025 – Present</div>
+      </div>
+      <div class="wc-mid">
+        <h4>Impact Metrics</h4>
+        <div class="wc-metrics">
+          <div class="metric-item">
+            <div class="metric-num">3K+</div>
+            <div class="metric-desc">Social followers acquired</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-num">4–6%</div>
+            <div class="metric-desc">Engagement rate achieved</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-num">500+</div>
+            <div class="metric-desc">App installs driven</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-num">15K</div>
+            <div class="metric-desc">Monthly impressions generated</div>
+          </div>
+        </div>
+      </div>
+      <div class="wc-right">
+        <h4>Execution Summary</h4>
+        <p class="wc-summary">As Co-Founder and marketing lead, built brand presence from zero — executing growth campaigns, managing community channels, and driving top-of-funnel acquisition resulting in over 1,000 web bookings and measurable adoption growth.</p>
+      </div>
+    </div>
+
+    <!-- BlackOps Africa -->
+    <div class="work-card card-blackops">
+      <div class="wc-left">
+        <div>
+          <div class="wc-company">BlackOps Africa</div>
+          <div class="wc-role">Project & Research Assistant</div>
+          <div class="wc-badge badge-ecosystem">Ecosystem</div>
+        </div>
+        <div class="wc-period">Mar 2024 – Jun 2024</div>
+      </div>
+      <div class="wc-mid">
+        <h4>Impact Metrics</h4>
+        <div class="wc-metrics">
+          <div class="metric-item">
+            <div class="metric-num">40+</div>
+            <div class="metric-desc">Startups researched & documented</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-num">100+</div>
+            <div class="metric-desc">Founders analyzed</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-num">5</div>
+            <div class="metric-desc">Community initiatives coordinated</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-num">↑</div>
+            <div class="metric-desc">Internal documentation systems improved</div>
+          </div>
+        </div>
+      </div>
+      <div class="wc-right">
+        <h4>Execution Summary</h4>
+        <p class="wc-summary">Supported ecosystem research operations for an African tech community platform — mapping startup landscapes, analyzing founder journeys, and coordinating community initiatives that strengthened network engagement across the continent.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FRAMEWORK -->
+<section class="framework" id="framework">
+  <div class="section-label">How I Operate</div>
+  <div class="section-heading">The <strong>Execution</strong> Framework</div>
+  <div class="framework-steps">
+    <div class="fw-step">
+      <div class="fw-num">01</div>
+      <div class="fw-name">Define Scope</div>
+      <div class="fw-desc">Clarify objectives, deliverables, and success criteria with all stakeholders before a single action is taken.</div>
+    </div>
+    <div class="fw-step">
+      <div class="fw-num">02</div>
+      <div class="fw-name">Identify Risks</div>
+      <div class="fw-desc">Surface blockers and dependencies early. Build contingency into the plan rather than reacting to surprises.</div>
+    </div>
+    <div class="fw-step">
+      <div class="fw-num">03</div>
+      <div class="fw-name">Align Stakeholders</div>
+      <div class="fw-desc">Ensure cross-functional buy-in and clear ownership before execution begins. Alignment prevents rework.</div>
+    </div>
+    <div class="fw-step">
+      <div class="fw-num">04</div>
+      <div class="fw-name">Track KPIs</div>
+      <div class="fw-desc">Build dashboards and reporting rhythms that keep teams accountable and leadership informed in real time.</div>
+    </div>
+    <div class="fw-step">
+      <div class="fw-num">05</div>
+      <div class="fw-name">Optimize</div>
+      <div class="fw-desc">Review, iterate, and systematize. Every cycle produces learnings that compound into scalable growth systems.</div>
+    </div>
+  </div>
+</section>
+
+<!-- VISUAL SYSTEMS -->
+<section class="visual-systems" id="visual">
+  <div class="section-label">Project Visual Systems</div>
+  <div class="section-heading"><strong>Brand &</strong> Interface Work</div>
+  <div class="vs-grid">
+
+    <!-- PayDues Dashboard -->
+    <div class="paydues-mockup">
+      <div class="pd-header">
+        <div class="pd-logo">PayDues</div>
+        <div class="pd-nav-items">
+          <span class="pd-nav-item active">Dashboard</span>
+          <span class="pd-nav-item">Transactions</span>
+          <span class="pd-nav-item">Organizations</span>
+          <span class="pd-nav-item">Reports</span>
+        </div>
+      </div>
+      <div class="pd-body">
+        <div class="pd-kpi-row">
+          <div class="pd-kpi">
+            <div class="pd-kpi-val">95%</div>
+            <div class="pd-kpi-lbl">Payment Success</div>
+            <div class="pd-kpi-change">↑ Maintained</div>
+          </div>
+          <div class="pd-kpi">
+            <div class="pd-kpi-val">+18%</div>
+            <div class="pd-kpi-lbl">Active Usage</div>
+            <div class="pd-kpi-change">↑ Growth</div>
+          </div>
+          <div class="pd-kpi">
+            <div class="pd-kpi-val">−15%</div>
+            <div class="pd-kpi-lbl">Support Tickets</div>
+            <div class="pd-kpi-change">↓ Reduction</div>
+          </div>
+        </div>
+        <div class="pd-chart-area">
+          <div class="pd-chart-label">Monthly Transaction Volume</div>
+          <svg class="pd-chart-svg" viewBox="0 0 400 80" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#4ab3d4" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#4ab3d4" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,65 L50,55 L100,50 L150,42 L200,35 L250,28 L300,18 L350,12 L400,6" stroke="#4ab3d4" stroke-width="2" fill="none"/>
+            <path d="M0,65 L50,55 L100,50 L150,42 L200,35 L250,28 L300,18 L350,12 L400,6 L400,80 L0,80Z" fill="url(#lineGrad)"/>
+          </svg>
+        </div>
+        <div class="pd-table">
+          <div class="pd-table-row head">
+            <span>Organization</span><span>Amount</span><span>Status</span><span>Date</span>
+          </div>
+          <div class="pd-table-row">
+            <span>Lagos Tech Hub</span><span>₦420,000</span><span><span class="pd-status">Paid</span></span><span>Mar 2026</span>
+          </div>
+          <div class="pd-table-row">
+            <span>Fintech Alliance</span><span>₦185,000</span><span><span class="pd-status">Paid</span></span><span>Mar 2026</span>
+          </div>
+          <div class="pd-table-row">
+            <span>Startup Guild</span><span>₦290,000</span><span><span class="pd-status">Paid</span></span><span>Feb 2026</span>
+          </div>
+        </div>
+      </div>
+      <div class="pd-caption">PayDues · Fintech Dashboard Mockup · 2025–2026</div>
+    </div>
+
+    <!-- BlackOps Africa Board -->
+    <div class="blackops-mockup">
+      <div class="bo-header">
+        <div class="bo-logo">BlackOps Africa</div>
+        <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(232,123,42,0.5);">Ecosystem Research Board</span>
+      </div>
+      <div class="bo-body">
+        <div class="bo-metric-row">
+          <div class="bo-metric">
+            <div class="bo-metric-val">40+</div>
+            <div class="bo-metric-lbl">Startups Mapped</div>
+          </div>
+          <div class="bo-metric">
+            <div class="bo-metric-val">100+</div>
+            <div class="bo-metric-lbl">Founders Surveyed</div>
+          </div>
+          <div class="bo-metric">
+            <div class="bo-metric-val">5</div>
+            <div class="bo-metric-lbl">Initiatives Led</div>
+          </div>
+        </div>
+        <div class="bo-map">
+          <svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="160" cy="60" r="3" fill="#e87b2a" opacity="0.8"/>
+            <circle cx="200" cy="80" r="4" fill="#e87b2a" opacity="0.9"/>
+            <circle cx="180" cy="100" r="3" fill="#e87b2a" opacity="0.7"/>
+            <circle cx="220" cy="50" r="3.5" fill="#e87b2a" opacity="0.8"/>
+            <circle cx="140" cy="90" r="2.5" fill="#e87b2a" opacity="0.6"/>
+            <circle cx="240" cy="90" r="3" fill="#e87b2a" opacity="0.7"/>
+            <circle cx="200" cy="120" r="2.5" fill="#e87b2a" opacity="0.5"/>
+            <line x1="160" y1="60" x2="200" y2="80" stroke="#e87b2a" stroke-width="0.5" opacity="0.3"/>
+            <line x1="200" y1="80" x2="180" y2="100" stroke="#e87b2a" stroke-width="0.5" opacity="0.3"/>
+            <line x1="200" y1="80" x2="220" y2="50" stroke="#e87b2a" stroke-width="0.5" opacity="0.3"/>
+            <line x1="180" y1="100" x2="140" y2="90" stroke="#e87b2a" stroke-width="0.5" opacity="0.3"/>
+            <line x1="200" y1="80" x2="240" y2="90" stroke="#e87b2a" stroke-width="0.5" opacity="0.3"/>
+            <line x1="180" y1="100" x2="200" y2="120" stroke="#e87b2a" stroke-width="0.5" opacity="0.3"/>
+          </svg>
+          <div class="bo-map-label">African Startup Ecosystem Node Map</div>
+        </div>
+        <div class="bo-insights">
+          <div class="bo-insight">
+            <div class="bo-insight-title">Key Finding</div>
+            <div class="bo-insight-text">Majority of surveyed founders identified funding access as primary growth constraint within African tech ecosystems.</div>
+          </div>
+          <div class="bo-insight">
+            <div class="bo-insight-title">Community Impact</div>
+            <div class="bo-insight-text">Coordinated 5 cross-community initiatives connecting founders to mentors, investors, and peer networks.</div>
+          </div>
+        </div>
+      </div>
+      <div class="bo-caption">BlackOps Africa · Ecosystem Research Board · 2024</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label">Let's Connect</div>
+  <div class="section-heading">Ready to <strong>Build</strong> Together?</div>
+  <p class="contact-sub">Open to contract roles, advisory positions, and startup collaborations.</p>
+  <a class="contact-email" href="mailto:hello@chizramemmanuel.com">hello@chizramemmanuel.com</a>
+  <div class="contact-divider"></div>
+  <div class="hero-ctas" style="justify-content:center;">
+    <a class="btn-outline" href="mailto:hello@chizramemmanuel.com" style="border-color:rgba(255,255,255,0.3);color:white;">Send a Message</a>
+    <a class="btn-outline" href="#" style="border-color:rgba(255,255,255,0.3);color:white;">Download CV</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Chizram Emmanuel Martins</div>
+  <div>Startup Growth & Execution Operator · Lagos, Nigeria</div>
+  <div>© 2026</div>
+</footer>
+
+</body>
+</html>
